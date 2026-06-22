@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Prediction System</title>
+    <div class="info-card">
+    <strong>🩺 Diabetes Risk Assessment</strong><br>
+    Enter patient health information below to predict the likelihood of diabetes using a trained Machine Learning model.
+    </div>
+
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,123,255,0.1),
+    rgba(0,123,255,0.1)),
+    url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80');
+
+    background-size:cover;
+    background-position:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.25);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h1{
+    color:#0077b6;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.title p{
+    color:#555;
+    font-size:16px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-box label{
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-box input{
+    padding:12px;
+    border:2px solid #d9e7f5;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.input-box input:focus{
+    outline:none;
+    border-color:#0096c7;
+    box-shadow:0 0 8px rgba(0,150,199,0.3);
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#0096c7;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#0077b6;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    padding:18px;
+    border-radius:12px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.success{
+    background:#d1fae5;
+    color:#065f46;
+    border-left:6px solid #10b981;
+}
+
+.danger{
+    background:#fee2e2;
+    color:#991b1b;
+    border-left:6px solid #ef4444;
+}
+
+.info-card{
+    background:#f0f9ff;
+    border-left:5px solid #0096c7;
+    padding:15px;
+    margin-bottom:25px;
+    border-radius:10px;
+    color:#444;
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full-width{
+        grid-column:span 1;
+    }
+
+    .title h1{
+        font-size:28px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>🩺 Diabetes Prediction System</h1>
+        <p>AI Powered Healthcare Screening Tool</p>
+    </div>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Pregnancies</label>
+                <input type="number" name="pregnancies"
+                    value="{{ values.pregnancies if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>Glucose</label>
+             <input type="number" name="glucose"
+                value="{{ values.glucose if values else '' }}"
+                required>
+            </div>
+
+            <div class="input-box">
+                <label>Blood Pressure</label>
+                <input type="number" name="bp"
+                    value="{{ values.bp if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>Skin Thickness</label>
+                <input type="number" name="skin"
+                    value="{{ values.skin if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>Insulin</label>
+                <input type="number" name="insulin"
+                    value="{{ values.insulin if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>BMI</label>
+                <input type="number" step="0.01" name="bmi"
+                    value="{{ values.bmi if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>Diabetes Pedigree Function</label>
+                <input type="number" step="0.001" name="dpf"
+                    value="{{ values.dpf if values else '' }}"
+                    required>
+            </div>
+
+            <div class="input-box">
+                <label>Age</label>
+                <input type="number" name="age"
+                    value="{{ values.age if values else '' }}"
+                    required>
+            </div>
+
+            <div class="full-width">
+                <button class="btn" type="submit">
+                    Predict Disease
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    {% if prediction_text %}
+
+        {% if prediction_text == "Diabetic" %}
+            <div class="result danger">
+                ⚠️ Result: {{ prediction_text }}
+            </div>
+        {% else %}
+            <div class="result success">
+                ✅ Result: {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
